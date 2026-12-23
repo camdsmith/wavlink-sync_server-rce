@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-WAVLINK sync_server unauthenticated RCE (ATTACK_PATHS.md path 15 / path 24)
+WAVLINK sync_server unauthenticated RCE
+CVE-2026-89009 (arbitrary file write) and CVE-2026-89010 (command injection)
 
 Zero-credential remote code execution via usr/bin/sync_server, the mesh-sync
 daemon. Confirmed on two devices sharing this codebase:
@@ -26,8 +27,8 @@ Protocol (TCP, default port 13136):
     28      100   filename (null-padded)
   followed immediately by <size> raw bytes written verbatim into that file.
 
-IMPORTANT quoting gotcha (cost real debugging time -- see ATTACK_PATHS.md
-path 24): the vulnerable command is built as
+IMPORTANT quoting gotcha (cost real debugging time): the vulnerable command
+is built as
     sprintf(cmd, "apply_sync_data.sh server %s&", filename)
 Note the format string's OWN trailing '&'. If your injected command also
 ends in ';', the result is "...;&" which is a shell syntax error that
